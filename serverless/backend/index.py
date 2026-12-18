@@ -160,6 +160,16 @@ def get_pinecone_index() -> Index:
         from pinecone import Pinecone
 
         pc = Pinecone(api_key=config.PINECONE_API_KEY)
+        # Create the index on first use if it doesn't exist yet (same shape as `npm run keys`).
+        if not pc.indexes.exists(config.PINECONE_INDEX):
+            from pinecone import ServerlessSpec
+
+            pc.indexes.create(
+                name=config.PINECONE_INDEX,
+                dimension=config.EMBEDDING_DIMENSIONS,
+                metric="cosine",
+                spec=ServerlessSpec(cloud="aws", region="us-east-1"),
+            )
         # pc.index() (unlike the pc.Index() alias) is typed to return a REST Index.
         _pinecone_index = pc.index(config.PINECONE_INDEX)
 
@@ -1256,6 +1266,7 @@ async def diagnostics() -> dict[str, Any]:
 
     if config.PINECONE_API_KEY:
         try:
+            get_pinecone_index()  # creates the index on first use
             from pinecone import Pinecone
 
             pc = Pinecone(api_key=config.PINECONE_API_KEY)
