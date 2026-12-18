@@ -1261,7 +1261,7 @@ async def diagnostics() -> dict[str, Any]:
     add(
         "Pinecone API key",
         bool(config.PINECONE_API_KEY),
-        f"Set ({config.PINECONE_API_KEY[:12]}..., {len(config.PINECONE_API_KEY)} chars)." if config.PINECONE_API_KEY else "PINECONE_API_KEY is not set.",
+        "Set." if config.PINECONE_API_KEY else "PINECONE_API_KEY is not set.",
     )
 
     if config.PINECONE_API_KEY:
