@@ -1030,6 +1030,26 @@ export default function Home() {
 
           {/* Input */}
           <div className="border-t border-slate-200 bg-white p-4">
+            {/* Study modes: one-click exam-prep prompts on the ticked documents (custom feature) */}
+            <div className="max-w-3xl mx-auto flex flex-wrap items-center gap-2 mb-3">
+              <span className="text-xs font-semibold text-slate-500">Study modes:</span>
+              {[
+                ['Quiz me', 'Write 5 multiple-choice practice questions on my selected documents. At the end, give the answer key with a one-line explanation and the source document for each.'],
+                ['Cheat sheet', 'Make a one-page exam cheat sheet of the key concepts, frameworks and numbers in my selected documents, with the source document for each point.'],
+                ['Key terms', 'List the 10 most important terms in my selected documents, each with a one-sentence definition and its source document.'],
+                ['Explain simply', 'Explain the main ideas of my selected documents as if I had missed the class, in under 150 words, citing the sources.'],
+              ].map(([label, prompt]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setInput(prompt)}
+                  disabled={isLoading}
+                  className="px-3 py-1.5 text-xs font-medium text-columbia-700 bg-columbia-50 border border-columbia-200 rounded-full hover:bg-columbia-100 disabled:opacity-50 transition-colors"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-3">
               <input
                 type="text"
